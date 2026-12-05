@@ -1,0 +1,24 @@
+name: Idee of wens
+description: Iets dat de integratie zou moeten kunnen
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Het gedrag van de luchtreiniger is gemeten op een echt apparaat. Een functie die het apparaat lokaal niet aanbiedt, kan niet worden toegevoegd.
+  - type: textarea
+    id: wish
+    attributes:
+      label: Wat wil je kunnen?
+    validations:
+      required: true
+  - type: textarea
+    id: situation
+    attributes:
+      label: In welke situatie heb je dat nodig?
+  - type: input
+    id: device
+    attributes:
+      label: Model van de luchtreiniger
+      description: Een ander model dan de AC3220/10 is nog niet getest.
+      placeholder: "AC3220/10"

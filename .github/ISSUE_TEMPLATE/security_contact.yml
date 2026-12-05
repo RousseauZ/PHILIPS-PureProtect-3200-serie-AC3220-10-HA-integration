@@ -1,0 +1,15 @@
+name: Beveiligingsmelding (zonder details)
+description: Alleen om contact te leggen; zet hier geen details
+title: "Beveiligingsmelding"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Iedereen kan dit issue lezen. Zet er daarom **geen details** van het probleem in. Schrijf alleen dat je iets hebt gevonden, dan zoek ik een privé manier om het te bespreken.
+  - type: checkboxes
+    id: no_details
+    attributes:
+      label: Bevestig
+      options:
+        - label: Ik heb in dit issue geen details van het probleem gezet.
+          required: true

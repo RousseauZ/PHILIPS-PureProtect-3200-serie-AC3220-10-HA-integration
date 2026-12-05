@@ -40,7 +40,7 @@ import hashlib
 import json
 import os
 import time
-from typing import Any
+from typing import Any, cast
 
 from airlink import crypto
 from airlink.coap import (
@@ -203,8 +203,7 @@ class FakePurifier(asyncio.DatagramProtocol):
         return device
 
     def connection_made(self, transport: asyncio.BaseTransport) -> None:
-        assert isinstance(transport, asyncio.DatagramTransport)
-        self._transport = transport
+        self._transport = cast("asyncio.DatagramTransport", transport)  # Python 3.11 has no such subclass
 
     @property
     def port(self) -> int:

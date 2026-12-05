@@ -22,6 +22,7 @@ TO_REDACT = {
     "device_id",
     "product_id",
     "name",
+    "discovery_keys",  # a DHCP discovery leaves the MAC address here
 }
 
 

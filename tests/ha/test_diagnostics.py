@@ -4,11 +4,13 @@ from __future__ import annotations
 
 import json
 from http import HTTPStatus
+from types import MappingProxyType
 from typing import Any
 
 import pytest
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
+from homeassistant.helpers.discovery_flow import DiscoveryKey
 from homeassistant.setup import async_setup_component
 from pytest_homeassistant.components.diagnostics import get_diagnostics_for_config_entry
 from pytest_homeassistant.typing import ClientSessionGenerator
@@ -47,6 +49,17 @@ async def test_diagnostics_hide_the_name_of_the_entry_and_the_product_code(
     assert data["session"]["presumed_standby"] is False and data["session"]["standby_presumptions"] == 0
     for secret in (entry.title, "688001001384"):
         assert secret not in text, secret
+
+
+async def test_diagnostics_hide_the_mac_address_that_a_dhcp_discovery_leaves_on_the_entry(
+    hass: HomeAssistant, hass_client: ClientSessionGenerator, fake, entry, setup
+) -> None:
+    mac = "6879c4123456"
+    key = DiscoveryKey(domain="dhcp", key=mac, version=1)
+    hass.config_entries.async_update_entry(entry, discovery_keys=MappingProxyType({"dhcp": (key,)}))
+    await setup()
+    text = json.dumps(await get_diagnostics_for_config_entry(hass, hass_client, entry)).lower()
+    assert mac not in text
 
 
 async def test_diagnostics_can_be_downloaded_for_an_entry_whose_setup_failed(

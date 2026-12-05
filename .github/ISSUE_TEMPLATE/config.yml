@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Beveiligingsprobleem melden
+    url: https://github.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/blob/main/SECURITY.md
+    about: Meld het privé en niet als openbaar issue; hier staat hoe.
+  - name: Wat is al gemeten?
+    url: https://github.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/blob/main/docs/metingen.md
+    about: Lees hier eerst wat op een echte luchtreiniger is gemeten.
