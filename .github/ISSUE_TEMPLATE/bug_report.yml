@@ -62,11 +62,19 @@ body:
       description: |
         Download de diagnostiek van het apparaat (drie puntjes op de apparaatpagina) en sleep het bestand hierheen.
         Het bevat geen IP-adres, apparaatnaam of id's van de luchtreiniger.
+        Heb je versie 0.2.0 of ouder, zoek dan eerst `discovery_keys` in het bestand en haal het MAC-adres weg.
   - type: textarea
     id: logs
     attributes:
       label: Logboek
       description: |
-        Zet in `configuration.yaml` onder `logger:` de regel `custom_components.philips_pureprotect: debug`, herhaal het probleem en plak de regels hier.
-        Haal eerst IP-adressen, MAC-adressen en waarden van `device_id` en `product_id` weg.
+        Zet dit in `configuration.yaml`, herstart Home Assistant en herhaal het probleem:
+
+        ```yaml
+        logger:
+          logs:
+            custom_components.philips_pureprotect: debug
+        ```
+
+        Plak de regels uit het logboek hier. Haal eerst IP-adressen, hostnamen, MAC-adressen, de naam van je luchtreiniger en lange id's van 32 tekens weg.
       render: text

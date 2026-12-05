@@ -11,7 +11,7 @@ Fijn dat je mee wilt denken. Een fout of idee begint als [issue](https://github.
 ## Tests draaien
 
 ```bash
-# Protocollaag, op elke Python vanaf 3.11
+# Protocollaag, op Python 3.12 of nieuwer
 python3 -m pytest tests/airlink
 
 # Alles, in een omgeving met Python 3.14, Home Assistant en pytest-homeassistant
@@ -24,6 +24,6 @@ Een pull request moet beide laten slagen. GitHub draait ze ook zelf.
 ## Afspraken
 
 - Zet geen echte IP-adressen, MAC-adressen of id's van een apparaat in code, tests, documentatie of issues. Gebruik voorbeeldadressen uit `192.0.2.0/24`.
-- Opmerkingen in de code zijn korte regels van één zin.
+- Houd opmerkingen in de code kort.
 - Verander `version` in `manifest.json` alleen voor een nieuwe versie: GitHub maakt dan automatisch een release.
 - De regels voor de opmaak staan in `pyproject.toml`.

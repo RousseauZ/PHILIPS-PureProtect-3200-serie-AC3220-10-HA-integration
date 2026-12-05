@@ -30,19 +30,19 @@ Een onafhankelijk project, niet van Philips. "Philips" en "PureProtect" zijn mer
 
 ## Waarom deze integratie
 
-- **Lokaal.** Ze praat over je eigen netwerk met de luchtreiniger. Geen account, geen cloud, en het werkt ook als je internet uitvalt.
-- **Vindt de luchtreiniger zelf.** Bij het toevoegen zoekt Home Assistant hem in je netwerk, en de integratie volgt hem als hij een ander adres krijgt.
+- **Lokaal.** Ze praat over je eigen netwerk met de luchtreiniger. Geen account en geen cloud: de integratie heeft geen internet nodig.
+- **Zoekt de luchtreiniger zelf.** Bij het toevoegen kan Home Assistant hem in je netwerk zoeken, en de integratie volgt hem als hij een ander adres krijgt. Lukt het zoeken niet, dan vul je het adres in.
 - **Bediening zoals in de Air+ app.** Aan en uit, standen, snelheid, licht, timer, kinderslot en filter. Het weekschema en de meldingen van de app doen blauwdrukken in Home Assistant.
-- **Gemeten, niet geraden.** Wat de integratie doet, is op een echte AC3220/10 gemeten; de metingen staan in [docs/metingen.md](docs/metingen.md).
+- **Gemeten op een echt apparaat.** Het gedrag van de luchtreiniger is op een echte AC3220/10 gemeten. Wat nog niet gemeten is, staat in [docs/metingen.md](docs/metingen.md) onder "Nog te meten".
 - **Eerlijk bij stilte.** Een luchtreiniger die niets meldt, is niet kapot. Entiteiten worden pas "niet beschikbaar" als het apparaat op niets meer antwoordt.
 
 <details>
 <summary><strong>English summary</strong></summary>
 
-A local Home Assistant integration for the Philips PureProtect 3200 series air purifier, tested on the AC3220/10. It talks to the purifier directly over your own network: no cloud, no account, and it keeps working without internet.
+A local Home Assistant integration for the Philips PureProtect 3200 series air purifier, tested on the AC3220/10. It talks to the purifier directly over your own network: no cloud and no account. The integration itself needs no internet connection.
 
 - Requires Home Assistant 2026.11 or newer.
-- Install through HACS as a custom repository (use the button above), then add the integration. Home Assistant can find the purifier on your network by itself.
+- Install through HACS as a custom repository (use the button above), then add the integration. Home Assistant can search your network for the purifier; if that fails, enter its address.
 - Fan, sensors (PM2.5, allergen index, temperature, humidity), light, timer, child lock and filter counters, plus blueprints for the schedule and notifications of the Air+ app.
 - The documentation is in Dutch. Issues and questions in English are welcome.
 - An independent project, not affiliated with Philips.
@@ -138,7 +138,7 @@ Een kant-en-klare kaart met de bediening, de luchtkwaliteit met een grafiek van 
   <img src="https://raw.githubusercontent.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/main/docs/images/dashboard.png" alt="Ontwerp van de dashboardkaart: bediening, sensoren met grafiek, licht, kinderslot, timer en filter" width="340">
 </p>
 
-<p align="center"><sub>Een ontwerp met voorbeeldwaarden, geen schermafbeelding. In Home Assistant wijkt de kaart in details af.</sub></p>
+<p align="center"><sub>Een ontwerp met voorbeeldwaarden, geen schermafbeelding. De kaart uit `docs/dashboard.yaml` heeft geen kopregel met chips en geen voetregel, en heeft wel een tegel voor de luchtkwaliteit.</sub></p>
 
 1. Open een dashboard en kies Bewerken → Kaart toevoegen → Handmatig.
 2. Plak de inhoud van [`docs/dashboard.yaml`](docs/dashboard.yaml).
@@ -173,7 +173,7 @@ python ../session_check.py 192.0.2.113 --set D03103=1 --set D03103=0
 De code bestaat uit twee lagen. `custom_components/philips_pureprotect/airlink` is de protocol- en sessielaag en importeert niets uit Home Assistant. De rest van de map is de Home Assistant-laag.
 
 ```bash
-# Protocollaag, op elke Python vanaf 3.11
+# Protocollaag, op Python 3.12 of nieuwer
 python3 -m pytest tests/airlink
 
 # Alles, in een omgeving met Python 3.14, Home Assistant en pytest-homeassistant

@@ -598,7 +598,12 @@ async def test_a_host_name_that_leads_to_the_purifier_again_is_looked_up_afresh(
         return {"127.0.0.2"}
 
     monkeypatch.setattr(coordinator_module, "async_addresses", name_leads_to_ours_now)
-    await until(hass, lambda: entry.runtime_data is not first, "the entry was not reloaded")
+    def reloaded() -> bool:
+        current = getattr(entry, "runtime_data", None)  # it is gone for a moment while the entry reloads
+        return current is not None and current is not first
+
+    await until(hass, reloaded, "the entry was not reloaded")
+    await until(hass, lambda: entry.state is ConfigEntryState.LOADED, "the entry did not load again")
     assert entry.data[CONF_HOST] == "localhost"
     await hass.config_entries.async_unload(entry.entry_id)
 
