@@ -1,12 +1,53 @@
-![Philips PureProtect voor Home Assistant: lokaal bedienen, zonder cloud](https://raw.githubusercontent.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/main/docs/images/banner.png)
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/main/docs/images/banner.png" alt="Philips PureProtect voor Home Assistant: lokaal bedienen, zonder cloud" width="100%">
+</p>
 
-# Philips PureProtect 3200 (AC3220/10) voor Home Assistant
+<h1 align="center">Philips PureProtect 3200 voor Home Assistant</h1>
+
+<p align="center">
+  <strong>Bedien en lees je luchtreiniger lokaal uit. Zonder cloud en zonder account.</strong><br>
+  Voor de Philips PureProtect 3200-serie, getest op de AC3220/10.
+</p>
+
+<p align="center">
+  <a href="https://github.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/releases/latest"><img src="https://img.shields.io/github/v/release/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration?style=flat-square&color=0B5D5B&label=versie" alt="Laatste versie"></a>
+  <a href="https://github.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/actions/workflows/tests.yml"><img src="https://github.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/actions/workflows/tests.yml/badge.svg" alt="Tests"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-aangepaste_repository-41BDF5?style=flat-square" alt="HACS, aangepaste repository"></a>
+  <img src="https://img.shields.io/badge/Home_Assistant-2026.11+-18BCF2?style=flat-square" alt="Home Assistant 2026.11 of nieuwer">
+  <img src="https://img.shields.io/badge/verbinding-lokaal-0B5D5B?style=flat-square" alt="Lokale verbinding">
+</p>
+
+<p align="center">
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=RousseauZ&repository=PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration&category=integration"><img src="https://my.home-assistant.io/badges/hacs_repository.svg" alt="Voeg de repository toe aan HACS"></a>
+  <a href="https://my.home-assistant.io/redirect/config_flow_start/?domain=philips_pureprotect"><img src="https://my.home-assistant.io/badges/config_flow_start.svg" alt="Voeg de integratie toe aan Home Assistant"></a>
+</p>
 
 Een lokale Home Assistant-integratie voor de Philips PureProtect 3200-serie. Ze praat rechtstreeks met de luchtreiniger in je netwerk, zonder cloud en zonder account.
 
-**Stand: eerste proefversie (0.1.0).** De integratie is getest tegen een nagebootste luchtreiniger in Home Assistant 2026.11 en onafhankelijk nagelopen. Sinds 23 november 2026 draait ze op een echte AC3220/10 in Home Assistant 2026.11.2; de duurtest loopt.
+**Stand: proefversie.** De integratie is getest tegen een nagebootste luchtreiniger in Home Assistant 2026.11 en onafhankelijk nagelopen. Sinds 23 november 2026 draait ze op een echte AC3220/10 in Home Assistant 2026.11.2; de duurtest loopt.
 
 Een onafhankelijk project, niet van Philips. "Philips" en "PureProtect" zijn merknamen van hun eigenaar en staan hier alleen om aan te geven voor welk apparaat de integratie is.
+
+## Waarom deze integratie
+
+- **Lokaal.** Ze praat over je eigen netwerk met de luchtreiniger. Geen account, geen cloud, en het werkt ook als je internet uitvalt.
+- **Vindt de luchtreiniger zelf.** Bij het toevoegen zoekt Home Assistant hem in je netwerk, en de integratie volgt hem als hij een ander adres krijgt.
+- **Bediening zoals in de Air+ app.** Aan en uit, standen, snelheid, licht, timer, kinderslot en filter. Het weekschema en de meldingen van de app doen blauwdrukken in Home Assistant.
+- **Gemeten, niet geraden.** Wat de integratie doet, is op een echte AC3220/10 gemeten; de metingen staan in [docs/metingen.md](docs/metingen.md).
+- **Eerlijk bij stilte.** Een luchtreiniger die niets meldt, is niet kapot. Entiteiten worden pas "niet beschikbaar" als het apparaat op niets meer antwoordt.
+
+<details>
+<summary><strong>English summary</strong></summary>
+
+A local Home Assistant integration for the Philips PureProtect 3200 series air purifier, tested on the AC3220/10. It talks to the purifier directly over your own network: no cloud, no account, and it keeps working without internet.
+
+- Requires Home Assistant 2026.11 or newer.
+- Install through HACS as a custom repository (use the button above), then add the integration. Home Assistant can find the purifier on your network by itself.
+- Fan, sensors (PM2.5, allergen index, temperature, humidity), light, timer, child lock and filter counters, plus blueprints for the schedule and notifications of the Air+ app.
+- The documentation is in Dutch. Issues and questions in English are welcome.
+- An independent project, not affiliated with Philips.
+
+</details>
 
 ## Wat de integratie biedt
 
@@ -92,6 +133,12 @@ Werkt de knop niet, kopieer dan de map `blueprints/automation/philips_pureprotec
 ## Dashboardkaart
 
 Een kant-en-klare kaart met de bediening, de luchtkwaliteit met een grafiek van 24 uur, het licht, kinderslot, timer en filter. Ze gebruikt alleen kaarten die in Home Assistant zijn ingebouwd.
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/main/docs/images/dashboard.png" alt="Ontwerp van de dashboardkaart: bediening, sensoren met grafiek, licht, kinderslot, timer en filter" width="340">
+</p>
+
+<p align="center"><sub>Een ontwerp met voorbeeldwaarden, geen schermafbeelding. In Home Assistant wijkt de kaart in details af.</sub></p>
 
 1. Open een dashboard en kies Bewerken → Kaart toevoegen → Handmatig.
 2. Plak de inhoud van [`docs/dashboard.yaml`](docs/dashboard.yaml).
