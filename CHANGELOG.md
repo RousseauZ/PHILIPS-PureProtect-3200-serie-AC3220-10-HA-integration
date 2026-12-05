@@ -5,6 +5,7 @@ Elke versie hieronder wordt een release op GitHub zodra ze in `main` staat, en H
 ## Niet uitgebracht
 
 - Voorbeeldadressen en onderzoeksnotities zonder echte netwerk- of apparaatgegevens, en GitHub Actions vastgezet op een vaste versie.
+- Een nieuwe kop en afbeeldingen voor GitHub, formulieren voor fouten en ideeën, en een beveiligingsbeleid.
 
 ## 0.2.0
 

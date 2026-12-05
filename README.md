@@ -153,6 +153,12 @@ De knop "Filter reinigen" vraagt eerst om bevestiging, zodat je de teller niet p
 - [Meetprogramma](tools/probe/README.md): het programma waarmee is gemeten.
 - [Onderzoeksnotities](docs/research/README.md): de onderliggende notities met bronverwijzingen.
 
+## Fouten melden en meehelpen
+
+- Werkt er iets niet, maak dan een [issue](https://github.com/RousseauZ/PHILIPS-PureProtect-3200-serie-AC3220-10-HA-integration/issues/new/choose) aan. Het formulier vraagt om de diagnostiekdownload; die bevat geen adres, naam of id's van de luchtreiniger.
+- Een beveiligingsprobleem meld je privé: zie [SECURITY.md](SECURITY.md).
+- Zelf meebouwen kan: zie [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## De verbinding proberen zonder Home Assistant
 
 `tools/session_check.py` draait de verbindingslaag van de integratie tegen een echte luchtreiniger en toont elke verandering, de uitkomst van schrijfopdrachten en de tellers. Het heeft alleen het pakket `cryptography` nodig, dat ook het meetprogramma gebruikt.

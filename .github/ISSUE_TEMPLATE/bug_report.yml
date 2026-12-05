@@ -1,0 +1,72 @@
+name: Fout melden
+description: Iets werkt niet zoals het hoort
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bedankt voor je melding. De integratie is gebouwd en gemeten op de AC3220/10; andere modellen zijn niet getest.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Eerst controleren
+      options:
+        - label: Er staat geen andere integratie aan voor deze luchtreiniger. Twee integraties op hetzelfde adres nemen elkaars statusberichten af.
+          required: true
+        - label: Ik gebruik de laatste versie van de integratie.
+          required: false
+  - type: input
+    id: ha_version
+    attributes:
+      label: Versie van Home Assistant
+      placeholder: "2026.11.2"
+    validations:
+      required: true
+  - type: input
+    id: integration_version
+    attributes:
+      label: Versie van de integratie
+      description: Te zien in HACS.
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Model en firmware van de luchtreiniger
+      description: Staat op de apparaatpagina in Home Assistant.
+      placeholder: "AC3220/10, firmware 0.2.3"
+    validations:
+      required: true
+  - type: textarea
+    id: what_happened
+    attributes:
+      label: Wat gebeurt er?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Wat verwachtte je?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Hoe kan ik het zelf zien?
+      description: Wat deed je, in welke volgorde, en staat de luchtreiniger aan of uit?
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Diagnostiek
+      description: |
+        Download de diagnostiek van het apparaat (drie puntjes op de apparaatpagina) en sleep het bestand hierheen.
+        Het bevat geen IP-adres, apparaatnaam of id's van de luchtreiniger.
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logboek
+      description: |
+        Zet in `configuration.yaml` onder `logger:` de regel `custom_components.philips_pureprotect: debug`, herhaal het probleem en plak de regels hier.
+        Haal eerst IP-adressen, MAC-adressen en waarden van `device_id` en `product_id` weg.
+      render: text
