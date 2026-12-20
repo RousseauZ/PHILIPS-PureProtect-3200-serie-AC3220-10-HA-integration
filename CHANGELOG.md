@@ -2,11 +2,12 @@
 
 Elke versie hieronder wordt een release op GitHub zodra ze in `main` staat, en HACS biedt haar aan als update.
 
-## Niet uitgebracht
+## 0.2.1
 
 - Voorbeeldadressen en onderzoeksnotities zonder echte netwerk- of apparaatgegevens, en GitHub Actions vastgezet op een vaste versie.
 - Een nieuwe kop en afbeeldingen voor GitHub, formulieren voor fouten en ideeën, en een beveiligingsbeleid.
 - De diagnostiekdownload laat het MAC-adres weg dat een DHCP-ontdekking op de invoer achterlaat.
+- **Temperatuur en luchtvochtigheid** volgen niet meer elk statusbericht. Het laatste cijfer wiebelt (gemeten: 19,8 ↔ 20,1 °C om de paar seconden), wat ongeveer 300.000 regels per maand in de recorder gaf. Een verandering van 0,2 °C of 2 % komt meteen door, een kleinere hooguit eens per minuut. Uit- en aanzetten komen ook meteen door.
 
 ## 0.2.0
 

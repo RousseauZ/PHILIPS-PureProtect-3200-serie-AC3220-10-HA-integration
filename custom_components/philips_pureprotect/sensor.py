@@ -28,6 +28,9 @@ PARALLEL_UPDATES = 0
 
 # A timestamp entity is rewritten only when it moved by more than this.
 TIMESTAMP_STEP = timedelta(seconds=60)
+# A reading with a steady step that moved by less than that step is passed on
+# at most once in this time.
+READING_HOLD = timedelta(seconds=60)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -39,6 +42,9 @@ class PureProtectSensorDescription(SensorEntityDescription):
     # True for what the purifier measures itself. Off, it measures nothing
     # and reports nothing, unless "sensors in standby" is on.
     measured: bool = False
+    # For a reading whose last digit wobbles from frame to frame: a change
+    # smaller than this is shown at most once per READING_HOLD.
+    steady_step: float | None = None
 
 
 def _raw(key: str) -> Callable[[PureProtectCoordinator], StateType]:
@@ -123,6 +129,7 @@ SENSORS: tuple[PureProtectSensorDescription, ...] = (
         suggested_display_precision=1,
         value_fn=_temperature,
         measured=True,
+        steady_step=0.2,
     ),
     PureProtectSensorDescription(
         key="humidity",
@@ -132,6 +139,7 @@ SENSORS: tuple[PureProtectSensorDescription, ...] = (
         state_class=SensorStateClass.MEASUREMENT,
         value_fn=_raw(Key.HUMIDITY),
         measured=True,
+        steady_step=2,
     ),
     PureProtectSensorDescription(
         key="filter_life",
@@ -222,8 +230,10 @@ class PureProtectSensor(PureProtectEntity, SensorEntity):
         super().__init__(coordinator, description.key)
         self.entity_description = description
 
-    @property
-    def native_value(self) -> StateType:
+    _shown: StateType = None
+    _shown_at: datetime | None = None
+
+    def _reading(self) -> StateType:
         """Return the value the device last reported; None for a reading while nothing is measured.
 
         A purifier that is off keeps its last readings to itself for hours.
@@ -238,6 +248,49 @@ class PureProtectSensor(PureProtectEntity, SensorEntity):
         ):
             return None
         return self.entity_description.value_fn(coordinator)
+
+    @property
+    def native_value(self) -> StateType:
+        """Return the reading, or for a steady reading the value last passed on."""
+        if self.entity_description.steady_step is None:
+            return self._reading()
+        return self._shown
+
+    @callback
+    def _refresh(self) -> None:
+        """Pass a steady reading on when it moved by its step, or by less once the hold is over.
+
+        Measured: the temperature wobbles between 19.8 and 20.1 every few
+        seconds. Followed frame by frame, that is some 300,000 states a month
+        in the recorder for a room that did not change. Turning off, turning
+        on and a step are passed on at once.
+        """
+        step = self.entity_description.steady_step
+        if step is None:
+            return
+        value, shown, shown_at = self._reading(), self._shown, self._shown_at
+        if value == shown:
+            return
+        received = moment(self.coordinator.session.last_frame_at)
+        if (
+            not isinstance(value, int | float)
+            or not isinstance(shown, int | float)
+            or received is None
+            or shown_at is None
+            or round(abs(value - shown), 6) >= step
+            or received - shown_at >= READING_HOLD
+        ):
+            self._shown, self._shown_at = value, received
+
+    async def async_added_to_hass(self) -> None:
+        """Take the first value."""
+        await super().async_added_to_hass()
+        self._refresh()
+
+    @callback
+    def _handle_coordinator_update(self) -> None:
+        self._refresh()
+        super()._handle_coordinator_update()
 
 
 class _SteadyTimestampSensor(PureProtectEntity, SensorEntity):
