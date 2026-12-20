@@ -247,3 +247,61 @@ async def test_air_quality_is_unknown_while_the_purifier_does_not_measure(hass: 
     await setup()
     fake.power_off()
     await until(hass, lambda: state(hass, "sensor.woonkamer_air_quality") == STATE_UNKNOWN)
+
+
+# -- a wobbling reading is not followed frame by frame ------------------------------------------------------------
+#
+# Measured on the live device: the temperature went 19.8, 19.9, 20.0, 19.9 ... every 1 to 8 s, some 300,000 states
+# a month in the recorder.
+
+TEMPERATURE = "sensor.woonkamer_temperature"
+HUMIDITY = "sensor.woonkamer_humidity"
+
+
+async def _frame(hass: HomeAssistant, fake, pm25: int, **values: int) -> None:
+    """Send one status frame and wait until it is handled; PM2.5 is passed on as it is."""
+    fake.state.update(values)
+    fake.change("D03221", pm25)
+    await until(hass, lambda: state(hass, PM25) == str(pm25))
+
+
+async def test_temperature_follows_a_step_and_not_the_wobble(hass: HomeAssistant, fake, setup, clock: _Clock) -> None:
+    await setup()
+    assert state(hass, TEMPERATURE) == "21.2"
+    # A tenth up and down, frames 3.3 s apart: nothing is passed on.
+    for frame, tenths in enumerate((211, 213, 212, 211), start=1):
+        clock.ahead = frame * 3.3
+        await _frame(hass, fake, 20 + frame, D03224=tenths)
+        assert state(hass, TEMPERATURE) == "21.2", f"followed {tenths / 10} {clock.ahead:.0f} s later"
+    # Two tenths is a step: at once.
+    clock.ahead = 20.0
+    await _frame(hass, fake, 30, D03224=214)
+    assert state(hass, TEMPERATURE) == "21.4"
+    clock.ahead = 30.0
+    await _frame(hass, fake, 31, D03224=213)
+    assert state(hass, TEMPERATURE) == "21.4"
+    # A minute after the last change the small one is passed on too.
+    clock.ahead = 85.0
+    await _frame(hass, fake, 32, D03224=213)
+    assert state(hass, TEMPERATURE) == "21.3"
+
+
+async def test_humidity_follows_two_percent_at_once(hass: HomeAssistant, fake, setup, clock: _Clock) -> None:
+    await setup()
+    assert state(hass, HUMIDITY) == "47"
+    clock.ahead = 3.3
+    await _frame(hass, fake, 20, D03125=48)
+    assert state(hass, HUMIDITY) == "47"
+    clock.ahead = 6.6
+    await _frame(hass, fake, 21, D03125=49)
+    assert state(hass, HUMIDITY) == "49"
+
+
+async def test_steady_readings_go_unknown_and_come_back_at_once(hass: HomeAssistant, fake, setup) -> None:
+    await setup()
+    fake.power_off()
+    await until(hass, lambda: state(hass, "fan.woonkamer") == "off")
+    assert state(hass, TEMPERATURE) == STATE_UNKNOWN
+    fake.state["D03224"] = 211
+    fake.power_on()
+    await until(hass, lambda: state(hass, TEMPERATURE) == "21.1")
